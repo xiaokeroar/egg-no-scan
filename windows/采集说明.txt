@@ -1,0 +1,44 @@
+蛋仔免扫码 · Windows 采集说明
+==============================
+
+目的：抓一份「Windows 上扫码一次就能免扫码」的完整记录，和 Wine 这边做对照，
+      找出客户端在 Windows 上多做了哪一步（哪个请求/哪个文件），再在 Linux 侧补上。
+
+需要在能正常免扫码的那台 Windows 上做，账号最好是能复现「扫一次就记住」的状态。
+如果那台机器上现在也已经开始要求每次扫码了，也照样做一遍——日志里能看出它从哪一步开始不认账。
+
+文件
+----
+  collect.cmd   双击运行，按提示选阶段
+  collect.ps1   实际干活的脚本（不用单独点）
+
+六步
+----
+  0) 先把「蛋仔派对」和「网易发烧游戏」全部退出（任务管理器里确认 client.exe /
+     FeverGamesInstaller.exe 都没了），否则日志和凭据库会被占用、复制不全。
+
+  1) 双击 collect.cmd，输入 1           → 记录「登录前」的状态
+  2) 启动网易发烧游戏 → 进入蛋仔 → 扫码登录 → 进到大厅（随便待 10 秒）
+  3) 正常退出游戏（游戏里的退出，不要直接关启动器）→ 关掉启动器
+     再双击 collect.cmd，输入 2          → 记录「刚登录完」的状态
+  4) 重新启动网易发烧游戏 → 打开蛋仔
+       · 如果直接进游戏 / 不用扫码 → 这就是我们要的「能免扫码」现场
+       · 如果又弹二维码           → 也先别扫，记下来
+  5) 退出游戏和启动器
+     再双击 collect.cmd，输入 3          → 记录「重启后」的状态
+  6) 桌面上会出现 EggyLogin-collect-<时间>.zip，把它发给我
+
+采到的东西
+----------
+  launcher-logs/FeverGamesInstallerLog.txt   启动器完整日志（关键：所有 HTTP 请求）
+  launcher-log-tail3000.txt                  最近 3000 行，方便快速定位
+  mpay/  unisdk/                             mpay 凭据库（加密的）
+  db-fingerprint.txt                         每个 .db 的大小/时间/头 16 字节（看有没有被重写）
+  FeverGames.reg  FeverGamesFingerprint.reg  设备号、第三方账号开关、平台 token
+  info.txt                                   采集时间、进程列表
+
+隐私提醒
+--------
+FeverGamesInstallerLog.txt 里包含你的平台登录 sid（相当于临时登录凭证），
+FeverGames.reg 里也有同一个 token。介意的话，事后再在启动器里退出登录或改一次密码，
+那个 sid 就失效了。

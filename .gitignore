@@ -1,0 +1,9 @@
+# 本地运行时产物 / 大文件，不进仓库
+trace/
+win-collect/
+backup-cef-*/
+_publish/
+_local/
+idv-readme.md
+*.log
+__pycache__/
