@@ -2,6 +2,7 @@
 
 > 最后更新：2026-12-11
 > 项目位置：`/home/xkh2029/文档/deepseek-harness/default-workspace/蛋仔免扫码/`
+> 远程仓库：`https://github.com/xiaokeroar/egg-no-scan`（私有）
 > 文档位置：`_docx\蛋仔免扫码\`（Windows 侧同一份在 `C:\Users\<WINUSER>\Documents\deepseek-harness\_docx\蛋仔免扫码\`）
 > 状态：**已解决**（2026-12-11 修复，用户确认可免扫码）
 
